@@ -1,0 +1,33 @@
+name: Test and Auto-Merge
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/uv-action@v1
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync
+      - name: Run tests
+        run: pytest
+
+  automerge:
+    name: Auto-Merge
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    if: github.event.pull_request.merged == false
+    steps:
+      - name: Enable auto-merge
+        run: gh pr merge --admin --merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

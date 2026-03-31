@@ -1,11 +1,9 @@
-import logging
+from loguru import logger
 from typing import Any
 
 from bitrix24 import Bitrix24
 
 from .config import Settings
-
-logger = logging.getLogger(__name__)
 
 
 class Bitrix24Client:

@@ -1,13 +1,7 @@
-import logging
+from loguru import logger
 
 from .bitrix24_client import Bitrix24Client
 from .config import get_settings
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-)
-logger = logging.getLogger(__name__)
 
 
 def main():
