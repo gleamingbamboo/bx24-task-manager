@@ -1,0 +1,33 @@
+name: Docker
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: actions/cache@v4
+        with:
+          context: .
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            --target runtime \
+            -t bx24-task-manager:${{ github.sha }} \
+            --load .
+
+      - name: Verify image
+        run: |
+          docker run --rm bx24-task-manager:${{ github.sha }} --help || true

@@ -1,0 +1,35 @@
+[project]
+name = "bx24-task-manager"
+version = "0.1.0"
+description = "Bitrix24 Task Management Application"
+requires-python = ">=3.9"
+dependencies = [
+    "bitrix24-rest>=2.0.0",
+    "fastapi>=0.100.0",
+    "httpx>=0.25.0",
+    "mypy>=1.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "pytest>=7.0.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "uvicorn>=0.23.0",
+    "urllib3>=2.0.0",
+]
+
+[tool.uv]
+managed = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true

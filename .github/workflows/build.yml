@@ -1,0 +1,21 @@
+name: Build
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/uv-action@v1
+      - name: Install dependencies
+        run: uv sync
+      - name: Check lock file
+        run: uv lock --check
+      - name: Type check
+        run: uv run mypy bx24_task_manager
