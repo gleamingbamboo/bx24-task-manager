@@ -1,11 +1,7 @@
-import logging
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-)
-
+from bx24_task_manager.logging_config import setup_logging
 from bx24_task_manager.cli import main
+
+setup_logging()
 
 if __name__ == "__main__":
     main()
